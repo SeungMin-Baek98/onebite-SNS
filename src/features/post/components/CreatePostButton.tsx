@@ -7,20 +7,23 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { PlusCircleIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { useRequireAuth } from '@/features/auth/hooks/useRequireAuth';
 
 type ButtonProps = {
 	onClick: () => void;
 };
 
-function FloatingButton({ onClick }: ButtonProps) {
+function FloatingButton({
+	onClick,
+	isVisible
+}: ButtonProps & { isVisible: boolean }) {
 	return (
-		<motion.div
-			className="fixed right-5 bottom-5 z-50"
-			initial={{ opacity: 0, y: 16, scale: 0.96 }}
-			animate={{ opacity: 1, y: 0, scale: 1 }}
-			exit={{ opacity: 0, y: 16, scale: 0.96 }}>
+		<div
+			className={cn(
+				'fixed right-5 bottom-5 z-50 translate-y-0 scale-100 opacity-100 transition-all duration-200 ease-out',
+				!isVisible &&
+					'pointer-events-none translate-y-4 scale-[0.96] opacity-0'
+			)}>
 			<Button
 				type="button"
 				onClick={onClick}
@@ -32,7 +35,7 @@ function FloatingButton({ onClick }: ButtonProps) {
 				</span>
 				<PlusCircleIcon className="mr-2 group-hover:mr-0" />
 			</Button>
-		</motion.div>
+		</div>
 	);
 }
 
@@ -41,15 +44,11 @@ function NormalButton({
 	isHidden
 }: ButtonProps & { isHidden: boolean }) {
 	return (
-		<motion.div
-			initial={false}
-			animate={{
-				opacity: isHidden ? 0 : 1,
-				y: isHidden ? -10 : 0,
-				scale: isHidden ? 0.98 : 1
-			}}
-			transition={{ duration: 0.2, ease: 'easeOut' }}
-			className={cn(isHidden && 'pointer-events-none')}>
+		<div
+			className={cn(
+				'translate-y-0 scale-100 opacity-100 transition-all duration-200 ease-out',
+				isHidden && 'pointer-events-none -translate-y-2.5 scale-[0.98] opacity-0'
+			)}>
 			<Button
 				type="button"
 				onClick={onClick}
@@ -60,7 +59,7 @@ function NormalButton({
 					<PlusCircleIcon />
 				</div>
 			</Button>
-		</motion.div>
+		</div>
 	);
 }
 
@@ -109,11 +108,10 @@ export default function CreatePostButton() {
 					isHidden={isScrollDown}
 				/>
 			</div>
-			<AnimatePresence>
-				{isScrollDown ? (
-					<FloatingButton onClick={handleOpenCreatePostModal} />
-				) : null}
-			</AnimatePresence>
+			<FloatingButton
+				onClick={handleOpenCreatePostModal}
+				isVisible={isScrollDown}
+			/>
 		</>
 	);
 }
