@@ -13,6 +13,7 @@ import defaultAvatar from '@/assets/default-avatar.jpg';
 import CommentEditor from './CommentEditor';
 import { cn } from '@/lib/utils';
 import { useRequireAuth } from '@/features/auth/hooks/useRequireAuth';
+import { getSizedAvatarUrl } from '@/features/profile/lib/avatarImage';
 
 export default function CommentItem(props: NestedComment) {
 	const session = useSession();
@@ -77,7 +78,10 @@ export default function CommentItem(props: NestedComment) {
 					<div className="flex h-full flex-col">
 						<img
 							className="h-10 w-10 rounded-full object-cover"
-							src={props.author.avatar_url || defaultAvatar}
+							src={
+								getSizedAvatarUrl(props.author.avatar_url, 'sm') ||
+								defaultAvatar
+							}
 						/>
 					</div>
 				</Link>

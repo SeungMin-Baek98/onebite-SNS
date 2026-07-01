@@ -11,6 +11,7 @@ import { MAX_IMAGE_WIDTH_PX } from '@/lib/constants';
 import { useSession } from '@/store/session';
 import { usePostByIdData } from '@/features/post/hooks/queries/usePostByIdData';
 import { useOpenShowOriginImagesModal } from '@/store/showOriginImagesModal';
+import { getSizedAvatarUrl } from '@/features/profile/lib/avatarImage';
 
 import defaultAvatar from '@/assets/default-avatar.jpg';
 
@@ -65,7 +66,7 @@ export default function PostItem({
 				<div className="flex items-start gap-4">
 					<Link to={`/profile/${post.author_id}`}>
 						<img
-							src={post.author.avatar_url || defaultAvatar}
+							src={getSizedAvatarUrl(post.author.avatar_url, 'sm') || defaultAvatar}
 							alt={`${post.author.nickname}의 프로필 이미지`}
 							className="h-12 w-12 rounded-full border border-white/80 object-cover shadow-[0_10px_24px_rgba(96,76,48,0.12)]"
 						/>

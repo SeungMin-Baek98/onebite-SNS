@@ -13,6 +13,7 @@ import { useProfilePostStats } from '@/features/profile/hooks/queries/useProfile
 import { formatTimeAgo } from '@/lib/time';
 import { Button } from '@/components/ui/button';
 import { FeatureSurface } from '@/components/ui/surface';
+import { getSizedAvatarUrl } from '@/features/profile/lib/avatarImage';
 
 function MinistatCard({
 	category,
@@ -98,7 +99,7 @@ export default function ProfileInfo({
 				contentClassName="flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-stretch">
 				<div className="relative flex flex-1 flex-col items-center justify-center gap-5">
 					<img
-						src={profile.avatar_url || defaultAvatar}
+						src={getSizedAvatarUrl(profile.avatar_url, 'md') || defaultAvatar}
 						alt={
 							profile.nickname
 								? `${profile.nickname}의 이미지`
