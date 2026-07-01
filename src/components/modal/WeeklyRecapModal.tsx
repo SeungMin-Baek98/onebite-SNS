@@ -8,7 +8,6 @@ import {
 } from '@/components/ui/dialog';
 import { useWeeklyRecapModal } from '@/store/weeklyRecapModal';
 import type { WeeklyRecapStep } from '@/types';
-import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
 function getStepTitle(step: WeeklyRecapStep['type']) {
@@ -75,25 +74,23 @@ export default function WeeklyRecapModal() {
 				</DialogHeader>
 
 				<div className="flex flex-col gap-4">
-					<AnimatePresence mode="wait" initial={false}>
-						{currentStep && (
-							<motion.div
-								key={`${currentStepIndex}-${currentStep.type}`}
-								initial={{ opacity: 0, x: direction > 0 ? 24 : -24 }}
-								animate={{ opacity: 1, x: 0 }}
-								exit={{ opacity: 0, x: direction > 0 ? -24 : 24 }}
-								transition={{ duration: 0.22, ease: 'easeOut' }}
-								className="bg-muted/50 flex flex-col gap-2 rounded-lg p-4">
-								<p className="text-muted-foreground text-xs">
-									Step {currentStep.step} / {steps.length} ·{' '}
-									{getStepTitle(currentStep.type)}{' '}
-									{currentStep.type === 'keywords' &&
-										'(여기서부턴 게시글을 기반으로 알려드려요)'}
-								</p>
-								<p className="text-sm leading-relaxed">{currentStep.message}</p>
-							</motion.div>
-						)}
-					</AnimatePresence>
+					{currentStep && (
+						<div
+							key={`${currentStepIndex}-${currentStep.type}`}
+							className={`bg-muted/50 flex flex-col gap-2 rounded-lg p-4 ${
+								direction > 0
+									? 'animate-recap-step-next'
+									: 'animate-recap-step-prev'
+							}`}>
+							<p className="text-muted-foreground text-xs">
+								Step {currentStep.step} / {steps.length} ·{' '}
+								{getStepTitle(currentStep.type)}{' '}
+								{currentStep.type === 'keywords' &&
+									'(여기서부턴 게시글을 기반으로 알려드려요)'}
+							</p>
+							<p className="text-sm leading-relaxed">{currentStep.message}</p>
+						</div>
+					)}
 
 					<div className="text-muted-foreground flex items-center justify-between text-xs">
 						<p>
@@ -106,13 +103,13 @@ export default function WeeklyRecapModal() {
 							이전
 						</Button>
 						{isLast ? (
-							<motion.div whileTap={{ scale: 0.97 }}>
+							<div className="active:scale-[0.97]">
 								<Button onClick={handleClose}>닫기</Button>
-							</motion.div>
+							</div>
 						) : (
-							<motion.div whileTap={{ scale: 0.97 }}>
+							<div className="active:scale-[0.97]">
 								<Button onClick={handleNext}>다음</Button>
-							</motion.div>
+							</div>
 						)}
 					</div>
 
