@@ -1,10 +1,5 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
-
-import {
-	Carousel,
-	CarouselContent,
-	CarouselItem
-} from '@/components/ui/carousel';
 
 import { formatTimeAgo } from '@/lib/time';
 import { MAX_IMAGE_WIDTH_PX } from '@/lib/constants';
@@ -22,6 +17,8 @@ import Fallback from '@/components/Fallback';
 import LikePostButton from './LikePostButton';
 import CommentButton from './CommentButton';
 import { Surface } from '@/components/ui/surface';
+
+const PostImageCarousel = lazy(() => import('./PostImageCarousel'));
 
 export default function PostItem({
 	postId,
@@ -52,6 +49,7 @@ export default function PostItem({
 	if (isPending) return <Loader />;
 
 	const isMine = userId === post.author_id;
+	const imageUrls = post.image_urls ?? [];
 
 	return (
 		<Surface
@@ -110,36 +108,35 @@ export default function PostItem({
 					</div>
 				)}
 
-				{/* 2-2. 이미지 캐러셀 */}
-				<Carousel className="relative">
-					<CarouselContent>
-						{post.image_urls?.map((url, index) => (
-							<CarouselItem className="basis-full sm:basis-1/3" key={index}>
-								<div
-									className="bg-muted/70 relative mx-auto aspect-square w-full overflow-hidden rounded-[1.35rem]"
-									style={{ maxWidth: `${MAX_IMAGE_WIDTH_PX}px` }}>
-									<img
-										src={url}
-										onClick={() => handleShowOriginImagesModal(index)}
-										alt={`게시 이미지 ${index + 1}`}
-										fetchPriority={
-											(prioritizeImage || type === 'DETAIL') && index === 0
-												? 'high'
-												: 'auto'
-										}
-										loading={
-											(prioritizeImage || type === 'DETAIL') && index === 0
-												? 'eager'
-												: 'lazy'
-										}
-										decoding="async"
-										className="h-full w-full object-cover"
-									/>
-								</div>
-							</CarouselItem>
-						))}
-					</CarouselContent>
-				</Carousel>
+				{/* 2-2. 이미지 */}
+				{imageUrls.length === 1 && (
+					<PostImage
+						url={imageUrls[0]}
+						index={0}
+						type={type}
+						prioritizeImage={prioritizeImage}
+						onImageClick={handleShowOriginImagesModal}
+					/>
+				)}
+				{imageUrls.length > 1 && (
+					<Suspense
+						fallback={
+							<PostImage
+								url={imageUrls[0]}
+								index={0}
+								type={type}
+								prioritizeImage={prioritizeImage}
+								onImageClick={handleShowOriginImagesModal}
+							/>
+						}>
+						<PostImageCarousel
+							imageUrls={imageUrls}
+							type={type}
+							prioritizeImage={prioritizeImage}
+							onImageClick={handleShowOriginImagesModal}
+						/>
+					</Suspense>
+				)}
 			</div>
 
 			{/* 3. 좋아요, 댓글 버튼 */}
@@ -158,5 +155,43 @@ export default function PostItem({
 				/>
 			</div>
 		</Surface>
+	);
+}
+
+function PostImage({
+	url,
+	index,
+	type,
+	prioritizeImage,
+	onImageClick
+}: {
+	url: string;
+	index: number;
+	type: 'FEED' | 'DETAIL';
+	prioritizeImage: boolean;
+	onImageClick: (index: number) => void;
+}) {
+	return (
+		<div
+			className="bg-muted/70 relative mx-auto aspect-square w-full overflow-hidden rounded-[1.35rem]"
+			style={{ maxWidth: `${MAX_IMAGE_WIDTH_PX}px` }}>
+			<img
+				src={url}
+				onClick={() => onImageClick(index)}
+				alt={`게시 이미지 ${index + 1}`}
+				fetchPriority={
+					(prioritizeImage || type === 'DETAIL') && index === 0
+						? 'high'
+						: 'auto'
+				}
+				loading={
+					(prioritizeImage || type === 'DETAIL') && index === 0
+						? 'eager'
+						: 'lazy'
+				}
+				decoding="async"
+				className="h-full w-full object-cover"
+			/>
+		</div>
 	);
 }
