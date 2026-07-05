@@ -10,12 +10,11 @@ import {
 const SigninPage = lazy(() => import('./pages/SignIn'));
 const SignUpPage = lazy(() => import('./pages/Signup'));
 const ForgetPasswordPage = lazy(() => import('./pages/ForgetPassword'));
-const IndexPage = lazy(() => import('./pages/Index'));
 const ProfileDetailPage = lazy(() => import('./pages/ProfileDetail'));
 const PostDetailPage = lazy(() => import('./pages/PostDetail'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPassword'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicy'));
-const GlobalLayout = lazy(() => import('./components/layout/GlobalLayout'));
+
 const GuestOnlyLayout = lazy(
 	() => import('./components/layout/GuestOnlyLayout')
 );
@@ -37,6 +36,8 @@ import {
 	parsePositiveInteger
 } from '@/lib/route-error';
 import supabase from '@/utils/supabase';
+import GlobalLayout from './components/layout/GlobalLayout';
+import IndexPage from './pages/Index';
 
 async function getCurrentSessionOrThrow() {
 	const { data, error } = await supabase.auth.getSession();
