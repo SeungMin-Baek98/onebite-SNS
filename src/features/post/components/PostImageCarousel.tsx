@@ -21,31 +21,29 @@ export default function PostImageCarousel({
 	return (
 		<Carousel className="relative">
 			<CarouselContent>
-				{imageUrls.map((url, index) => (
-					<CarouselItem className="basis-full sm:basis-1/3" key={url}>
-						<div
-							className="bg-muted/70 relative mx-auto aspect-square w-full overflow-hidden rounded-[1.35rem]"
-							style={{ maxWidth: `${MAX_IMAGE_WIDTH_PX}px` }}>
-							<img
-								src={url}
-								onClick={() => onImageClick(index)}
-								alt={`게시 이미지 ${index + 1}`}
-								fetchPriority={
-									(prioritizeImage || type === 'DETAIL') && index === 0
-										? 'high'
-										: 'auto'
-								}
-								loading={
-									(prioritizeImage || type === 'DETAIL') && index === 0
-										? 'eager'
-										: 'lazy'
-								}
-								decoding="async"
-								className="h-full w-full object-cover"
-							/>
-						</div>
-					</CarouselItem>
-				))}
+				{imageUrls.map((url, index) => {
+					const isPrioritImage =
+						(prioritizeImage || type === 'DETAIL') && index === 0;
+					return (
+						<CarouselItem
+							className="basis-full sm:basis-1/3"
+							key={`${url}-${index}`}>
+							<div
+								className="bg-muted/70 relative mx-auto aspect-square w-full overflow-hidden rounded-[1.35rem]"
+								style={{ maxWidth: `${MAX_IMAGE_WIDTH_PX}px` }}>
+								<img
+									src={url}
+									onClick={() => onImageClick(index)}
+									alt={`게시 이미지 ${index + 1}`}
+									fetchPriority={isPrioritImage ? 'high' : 'auto'}
+									loading={isPrioritImage ? 'eager' : 'lazy'}
+									decoding="async"
+									className="h-full w-full object-cover"
+								/>
+							</div>
+						</CarouselItem>
+					);
+				})}
 			</CarouselContent>
 		</Carousel>
 	);
