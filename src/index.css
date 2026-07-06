@@ -159,7 +159,7 @@
 	}
 }
 
-@utility animate-week-lside-right {
+@utility animate-week-slide-right {
 	animation: slide-in-right 0.2s ease-out;
 }
 
