@@ -5,6 +5,15 @@ import { convertImageExtentionToWebp } from '@/features/image/lib/convertImageTo
 import { getImageFileExtension } from '@/features/image/lib/imageFileExtension';
 import { AVATAR_IMAGE_VARIANTS } from '@/features/profile/lib/avatarImage';
 
+function addAvatarUrlVersion(url: string, version: string) {
+	const hashIndex = url.indexOf('#');
+	const baseUrl = hashIndex === -1 ? url : url.slice(0, hashIndex);
+	const hash = hashIndex === -1 ? '' : url.slice(hashIndex);
+	const separator = baseUrl.includes('?') ? '&' : '?';
+
+	return `${baseUrl}${separator}v=${version}${hash}`;
+}
+
 /** 유저의 프로필 정보를 불러오는 함수 */
 export async function fetchProfile(userId: string) {
 	const { data, error } = await supabase
@@ -50,6 +59,7 @@ export async function updateProfile({
 	// 2. 새로운 아바타 이미지 업로드
 	let newAvatarImageUrl;
 	if (avatarImageFile) {
+		const avatarUrlVersion = Date.now().toString();
 		const uploadedAvatarUrls = await Promise.all(
 			Object.values(AVATAR_IMAGE_VARIANTS).map(async variant => {
 				const optimizedAvatarImage = await convertImageExtentionToWebp(
@@ -71,8 +81,12 @@ export async function updateProfile({
 			})
 		);
 
-		newAvatarImageUrl =
+		const originalAvatarUrl =
 			Object.fromEntries(uploadedAvatarUrls)[AVATAR_IMAGE_VARIANTS.lg.fileName];
+		newAvatarImageUrl = addAvatarUrlVersion(
+			originalAvatarUrl,
+			avatarUrlVersion
+		);
 	}
 	// 3. 프로필 정보 업데이트
 	const { data, error } = await supabase

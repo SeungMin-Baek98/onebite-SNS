@@ -1,7 +1,9 @@
 import {
 	Carousel,
 	CarouselContent,
-	CarouselItem
+	CarouselItem,
+	CarouselNext,
+	CarouselPrevious
 } from '@/components/ui/carousel';
 import PostImage from './PostImage';
 
@@ -33,6 +35,8 @@ export default function PostImageCarousel({
 					</CarouselItem>
 				))}
 			</CarouselContent>
+			<CarouselPrevious className="left-2 border-none bg-white/70 shadow-sm backdrop-blur-sm hover:bg-white/90 dark:bg-black/40 dark:hover:bg-black/60" />
+			<CarouselNext className="right-2 border-none bg-white/70 shadow-sm backdrop-blur-sm hover:bg-white/90 dark:bg-black/40 dark:hover:bg-black/60" />
 		</Carousel>
 	);
 }
