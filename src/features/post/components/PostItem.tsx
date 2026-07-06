@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
 
 import { formatTimeAgo } from '@/lib/time';
-import { MAX_IMAGE_WIDTH_PX } from '@/lib/constants';
 import { useSession } from '@/store/session';
 import { usePostByIdData } from '@/features/post/hooks/queries/usePostByIdData';
 import { useOpenShowOriginImagesModal } from '@/store/showOriginImagesModal';
@@ -17,6 +16,7 @@ import Fallback from '@/components/Fallback';
 import LikePostButton from './LikePostButton';
 import CommentButton from './CommentButton';
 import { Surface } from '@/components/ui/surface';
+import PostImage from './PostImage';
 
 const PostImageCarousel = lazy(() => import('./PostImageCarousel'));
 
@@ -155,43 +155,5 @@ export default function PostItem({
 				/>
 			</div>
 		</Surface>
-	);
-}
-
-function PostImage({
-	url,
-	index,
-	type,
-	prioritizeImage,
-	onImageClick
-}: {
-	url: string;
-	index: number;
-	type: 'FEED' | 'DETAIL';
-	prioritizeImage: boolean;
-	onImageClick: (index: number) => void;
-}) {
-	return (
-		<div
-			className="bg-muted/70 relative mx-auto aspect-square w-full overflow-hidden rounded-[1.35rem]"
-			style={{ maxWidth: `${MAX_IMAGE_WIDTH_PX}px` }}>
-			<img
-				src={url}
-				onClick={() => onImageClick(index)}
-				alt={`게시 이미지 ${index + 1}`}
-				fetchPriority={
-					(prioritizeImage || type === 'DETAIL') && index === 0
-						? 'high'
-						: 'auto'
-				}
-				loading={
-					(prioritizeImage || type === 'DETAIL') && index === 0
-						? 'eager'
-						: 'lazy'
-				}
-				decoding="async"
-				className="h-full w-full object-cover"
-			/>
-		</div>
 	);
 }

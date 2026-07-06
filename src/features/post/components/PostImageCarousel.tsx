@@ -3,7 +3,7 @@ import {
 	CarouselContent,
 	CarouselItem
 } from '@/components/ui/carousel';
-import { MAX_IMAGE_WIDTH_PX } from '@/lib/constants';
+import PostImage from './PostImage';
 
 type PostImageCarouselProps = {
 	imageUrls: string[];
@@ -21,29 +21,17 @@ export default function PostImageCarousel({
 	return (
 		<Carousel className="relative">
 			<CarouselContent>
-				{imageUrls.map((url, index) => {
-					const isPrioritImage =
-						(prioritizeImage || type === 'DETAIL') && index === 0;
-					return (
-						<CarouselItem
-							className="basis-full sm:basis-1/3"
-							key={`${url}-${index}`}>
-							<div
-								className="bg-muted/70 relative mx-auto aspect-square w-full overflow-hidden rounded-[1.35rem]"
-								style={{ maxWidth: `${MAX_IMAGE_WIDTH_PX}px` }}>
-								<img
-									src={url}
-									onClick={() => onImageClick(index)}
-									alt={`게시 이미지 ${index + 1}`}
-									fetchPriority={isPrioritImage ? 'high' : 'auto'}
-									loading={isPrioritImage ? 'eager' : 'lazy'}
-									decoding="async"
-									className="h-full w-full object-cover"
-								/>
-							</div>
-						</CarouselItem>
-					);
-				})}
+				{imageUrls.map((url, index) => (
+					<CarouselItem className="basis-full sm:basis-1/3" key={`${url}-${index}`}>
+						<PostImage
+							url={url}
+							index={index}
+							type={type}
+							prioritizeImage={prioritizeImage}
+							onImageClick={onImageClick}
+						/>
+					</CarouselItem>
+				))}
 			</CarouselContent>
 		</Carousel>
 	);
