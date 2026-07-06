@@ -15,9 +15,11 @@ export const AVATAR_IMAGE_VARIANTS = {
 	}
 } as const;
 
-const AVATAR_FILE_PATTERN =
-	/\/avatar\/(original|128|256)\.([^/?#]+)(?=([?#]|$))/;
-
+const AVATAR_FILE_PATTERN = new RegExp(
+	`/avatar/(${Object.values(AVATAR_IMAGE_VARIANTS)
+		.map(v => v.fileName)
+		.join('|')})\\.([^/?#]+)(?=([?#]|$))`
+);
 export function getSizedAvatarUrl(
 	avatarUrl: string | null | undefined,
 	size: AvatarImageSize
