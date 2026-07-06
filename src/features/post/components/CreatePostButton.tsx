@@ -27,6 +27,8 @@ function FloatingButton({
 			<Button
 				type="button"
 				onClick={onClick}
+				tabIndex={isVisible ? undefined : -1}
+				aria-hidden={isVisible ? undefined : true}
 				variant="outline"
 				size="lg"
 				className="group bg-background/92 text-foreground border-border/80 hover:bg-background flex h-12 cursor-pointer overflow-hidden rounded-full px-4 backdrop-blur-sm transition-[padding] duration-200 hover:pl-5">
@@ -52,6 +54,8 @@ function NormalButton({
 			<Button
 				type="button"
 				onClick={onClick}
+				tabIndex={isHidden ? -1 : undefined}
+				aria-hidden={isHidden ? true : undefined}
 				variant="outline"
 				className="bg-muted text-muted-foreground hover:bg-muted flex h-auto w-full cursor-pointer rounded-sm px-6 py-4">
 				<div className="flex w-full items-center justify-between">
