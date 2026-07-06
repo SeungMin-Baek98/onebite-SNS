@@ -71,7 +71,8 @@ export async function updateProfile({
 			})
 		);
 
-		newAvatarImageUrl = Object.fromEntries(uploadedAvatarUrls).original;
+		newAvatarImageUrl =
+			Object.fromEntries(uploadedAvatarUrls)[AVATAR_IMAGE_VARIANTS.lg.fileName];
 	}
 	// 3. 프로필 정보 업데이트
 	const { data, error } = await supabase
