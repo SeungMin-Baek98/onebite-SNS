@@ -103,11 +103,11 @@ export default function WeeklyRecapModal() {
 							이전
 						</Button>
 						{isLast ? (
-							<div className="active:scale-[0.97]">
+							<div className="transition-transform duration-100 active:scale-[0.97]">
 								<Button onClick={handleClose}>닫기</Button>
 							</div>
 						) : (
-							<div className="active:scale-[0.97]">
+							<div className="transition-transform duration-100 active:scale-[0.97]">
 								<Button onClick={handleNext}>다음</Button>
 							</div>
 						)}
