@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -10,16 +10,12 @@ import {
 	markNotificationAsRead,
 	type NotificationRow
 } from '@/features/notification/api/notification';
-import {
-	useNotificationsData,
-	useUnreadNotificationCountData
-} from '@/features/notification/hooks/queries/useNotificationsData';
+import { useNotificationsData } from '@/features/notification/hooks/queries/useNotificationsData';
 import { fetchLatestWeeklyInsight } from '@/features/insight/api/insight';
 import { QUERY_KEYS } from '@/lib/constants';
 import { generateErrorMessage } from '@/lib/error';
 import { useSession } from '@/store/session';
 import { useWeeklyRecapModalActions } from '@/store/weeklyRecapModal';
-import supabase from '@/utils/supabase';
 
 type NotificationListItem = NotificationRow & {
 	actor?: unknown;
@@ -27,7 +23,13 @@ type NotificationListItem = NotificationRow & {
 	comment?: unknown;
 };
 
-export default function NotificationContent({ close }: { close: () => void }) {
+export default function NotificationContent({
+	close,
+	unreadCount
+}: {
+	close: () => void;
+	unreadCount: number;
+}) {
 	const session = useSession();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
@@ -43,65 +45,6 @@ export default function NotificationContent({ close }: { close: () => void }) {
 	);
 
 	const { data: notifications = [] } = useNotificationsData();
-	const { data: unreadCount = 0 } = useUnreadNotificationCountData();
-
-	useEffect(() => {
-		if (!session?.user.id) return;
-
-		const channel = supabase
-			.channel(`notification:${session.user.id}`)
-			.on(
-				'postgres_changes',
-				{
-					event: 'INSERT',
-					schema: 'public',
-					table: 'notification',
-					filter: `user_id=eq.${session.user.id}`
-				},
-				payload => {
-					const newNotification = payload.new as NotificationRow;
-					const existingNotifications =
-						queryClient.getQueryData<NotificationListItem[]>(
-							notificationQueryKey
-						) ?? [];
-					const alreadyExists = existingNotifications.some(
-						item => item.id === newNotification.id
-					);
-
-					queryClient.setQueryData<NotificationListItem[] | undefined>(
-						notificationQueryKey,
-						prev => {
-							if (!prev) return [newNotification];
-							if (alreadyExists) {
-								return prev.map(item =>
-									item.id === newNotification.id
-										? { ...item, ...newNotification }
-										: item
-								);
-							}
-
-							return [newNotification, ...prev].slice(0, 20);
-						}
-					);
-					if (!newNotification.read_at && !alreadyExists) {
-						queryClient.setQueryData<number>(
-							unreadCountQueryKey,
-							prev => (prev ?? 0) + 1
-						);
-					}
-				}
-			)
-			.subscribe();
-
-		return () => {
-			channel.unsubscribe();
-		};
-	}, [
-		notificationQueryKey,
-		queryClient,
-		session?.user.id,
-		unreadCountQueryKey
-	]);
 
 	if (!session?.user) return null;
 
