@@ -90,8 +90,8 @@ export default function Calendar({ value, onChange, userId }: props) {
 						className={cn(
 							'grid grid-cols-7 gap-2',
 							direction === 'NEXT'
-								? 'animate-week-slide-next'
-								: 'animate-week-slide-prev'
+								? 'animate-week-slide-right'
+								: 'animate-week-slide-left'
 						)}>
 						{weekDays.map(day => {
 							const dateKey = format(day, 'yyyy-MM-dd');

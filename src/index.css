@@ -160,57 +160,28 @@
 }
 
 @layer utilities {
-	.animate-week-slide-next {
-		animation: week-slide-next 0.2s ease-out;
+	.animate-week-slide-right {
+		animation: slide-in-right 0.2s ease-out;
 	}
 
-	.animate-week-slide-prev {
-		animation: week-slide-prev 0.2s ease-out;
-	}
-
-	.animate-recap-step-next {
-		animation: recap-step-next 0.22s ease-out;
-	}
-
-	.animate-recap-step-prev {
-		animation: recap-step-prev 0.22s ease-out;
+	.animate-week-slide-left {
+		animation: slide-in-left 0.2s ease-out;
 	}
 }
 
-@keyframes week-slide-next {
+@keyframes slide-in-right {
 	from {
 		opacity: 0;
 		transform: translateX(24px);
 	}
+
 	to {
 		opacity: 1;
 		transform: translateX(0);
 	}
 }
 
-@keyframes week-slide-prev {
-	from {
-		opacity: 0;
-		transform: translateX(-24px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes recap-step-next {
-	from {
-		opacity: 0;
-		transform: translateX(24px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes recap-step-prev {
+@keyframes slide-in-left {
 	from {
 		opacity: 0;
 		transform: translateX(-24px);
