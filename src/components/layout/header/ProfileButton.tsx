@@ -6,6 +6,7 @@ import defaultAvatar from '@/assets/default-avatar.jpg';
 import { PopoverClose } from '@radix-ui/react-popover';
 import { Link } from 'react-router';
 import { signOut } from '@/features/auth/api/auth';
+import { getSizedAvatarUrl } from '@/features/profile/lib/avatarImage';
 
 export default function ProfileButton() {
 	const session = useSession();
@@ -17,7 +18,7 @@ export default function ProfileButton() {
 		<Popover>
 			<PopoverTrigger>
 				<img
-					src={profile?.avatar_url || defaultAvatar}
+					src={getSizedAvatarUrl(profile?.avatar_url, 'sm') || defaultAvatar}
 					className="h-6 w-6 cursor-pointer rounded-full object-cover"
 				/>
 			</PopoverTrigger>

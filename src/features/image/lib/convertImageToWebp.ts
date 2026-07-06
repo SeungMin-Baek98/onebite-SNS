@@ -47,6 +47,7 @@ export async function convertImageExtentionToWebp(
 	options?: {
 		maxDimension?: number;
 		quality?: number;
+		skipSizeCheck?: boolean;
 	}
 ) {
 	if (
@@ -59,6 +60,7 @@ export async function convertImageExtentionToWebp(
 
 	const maxDimension = options?.maxDimension ?? MAX_IMAGE_DIMENSION_PX;
 	const quality = options?.quality ?? WEBP_QUALITY;
+	const skipSizeCheck = options?.skipSizeCheck ?? false;
 	const image = await loadImage(file);
 	const { width, height } = getResizedDimensions(
 		image.width,
@@ -91,7 +93,7 @@ export async function convertImageExtentionToWebp(
 		);
 	});
 
-	if (blob.size >= file.size) return file;
+	if (!skipSizeCheck && blob.size >= file.size) return file;
 
 	return new File([blob], replaceExtension(file.name, 'webp'), {
 		type: 'image/webp'

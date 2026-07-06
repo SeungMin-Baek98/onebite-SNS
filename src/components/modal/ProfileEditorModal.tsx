@@ -12,6 +12,7 @@ import defaultAvatar from '@/assets/default-avatar.jpg';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useUpdateProfile } from '@/features/profile/hooks/mutations/useUpdateProfile';
 import { toast } from 'sonner';
+import { getSizedAvatarUrl } from '@/features/profile/lib/avatarImage';
 
 type Image = {
 	file: File;
@@ -126,7 +127,9 @@ export default function ProfileEditorModal() {
 									}
 								}}
 								src={
-									avatarImage?.previewUrl || profile.avatar_url || defaultAvatar
+									avatarImage?.previewUrl ||
+									getSizedAvatarUrl(profile.avatar_url, 'md') ||
+									defaultAvatar
 								}
 								className="h-20 w-20 cursor-pointer rounded-full object-cover"
 							/>
