@@ -10,7 +10,8 @@ export default defineConfig({
 		react(),
 		tailwindcss(),
 		visualizer({
-			filename: 'dist/stats.html'
+			filename: 'dist/stats.html',
+			gzipSize: true
 		}) as PluginOption
 	],
 	resolve: {
